@@ -6,7 +6,7 @@ The phone companion is a lightweight, read-only journal: balance, equity, open P
 
 In RETRACE on Windows, choose **Mer → Phone app → Enable private phone access**. Connect the separate **retrace-phone** device to the same Tailscale account as your phone. Open the displayed HTTPS address with Tailscale connected. iPhone: Safari → Share → Add to Home Screen. Android: browser menu → Install app.
 
-The PC must be awake and RETRACE running. Access stops when RETRACE closes. Re-enable it after reopening. For an explicitly started hidden journal session, run `RETRACE.exe --phone-journal`; this starts phone access with the saved device identity and skips automatic AI/data setup. No Windows startup task is added. Opening RETRACE normally restores its desktop interface. This does not start Aurum or any paused Trading service.
+The PC must be awake and RETRACE running. Access stops when RETRACE closes and reconnects automatically when RETRACE opens if you enabled it. Turning phone access off keeps it disabled after reopening. The existing approved device is reused; no new login or Windows startup service is needed. For an explicitly started hidden journal session, run `RETRACE.exe --phone-journal`; this starts phone access with the saved device identity and skips automatic AI/data setup. No Windows startup task is added. Opening RETRACE normally restores its desktop interface. This does not start Aurum or any paused Trading service.
 
 ## What the values mean
 

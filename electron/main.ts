@@ -155,7 +155,11 @@ async function graceful() {
 }
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
-  app.on("second-instance", () => {
+  app.on("second-instance", (_event, commandLine) => {
+    if (commandLine.includes("--phone-journal")) {
+      void phone.enable().catch(() => {});
+      return;
+    }
     window?.show();
     window?.focus();
   });
@@ -165,7 +169,7 @@ else {
         root,
         project,
         parentPid: process.pid,
-        autoSetup: !phoneJournalMode,
+        autoSetup: !(phoneJournalMode || process.argv.includes("--smoke-hidden")),
         telegramConfig: phoneJournalMode ? null : readTelegram(),
       },
     });
@@ -218,7 +222,7 @@ else {
         value: "Background worker stopped: " + String(e),
       });
     });
-    if (phoneJournalMode) void phone.start().catch(() => {});
+    void (phoneJournalMode ? phone.enable() : phone.restore()).catch(() => {});
     const watchdogLog = path.join(root, "watchdog.log");
     const watchdogFd = openSync(watchdogLog, "a");
     watchdog = spawn(
@@ -444,8 +448,8 @@ ipcMain.handle("replay:call", async (event, c) => {
   if (closePromise && !["flush", "state", "study.draft"].includes(c.type))
     throw Error("The app is closing.");
   if (c.type === "phone.status") return phone.status();
-  if (c.type === "phone.start") return phone.start();
-  if (c.type === "phone.stop") return phone.stop();
+  if (c.type === "phone.start") return phone.enable();
+  if (c.type === "phone.stop") return phone.disable();
   if (c.type === "phone.login") {
     const status = phone.status();
     if (!status.login) throw Error("No Tailscale sign-in is pending.");

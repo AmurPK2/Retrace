@@ -1,6 +1,6 @@
 {
   "name": "retrace",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "description": "RETRACE \u00c2\u00b7 real-tick chart replay with automatic local AI",
   "main": "dist-electron/main.cjs",
